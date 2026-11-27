@@ -27,7 +27,7 @@ import TemplateDetailsPage from "./pages/templates/[templateId]";
 import EditTemplatePage from "./pages/templates/[templateId]/edit";
 
 import NotFoundPage from "./pages/not-found";
-import OutputsPage from "./pages/[outputId]";
+import OutputsPage from "./pages/outputs/[outputId]";
 
 const queryClient = new QueryClient();
 

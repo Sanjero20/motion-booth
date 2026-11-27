@@ -22,4 +22,9 @@ export const eventOutputsApi = {
 
     return data;
   },
+
+  getById: async (outputId: string): Promise<EventOutput> => {
+    const { data } = await api.get<EventOutput>(`/outputs/${outputId}`);
+    return data;
+  },
 };

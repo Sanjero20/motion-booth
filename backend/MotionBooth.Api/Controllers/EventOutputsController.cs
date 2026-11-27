@@ -25,8 +25,6 @@ public class EventOutputsController : ControllerBase
         CancellationToken cancellationToken
     )
     {
-        Console.WriteLine("CREATE EVENT OUTPUT HIT");
-
         var output = await _eventOutputsService.CreateAsync(
             eventId,
             request,
@@ -49,10 +47,10 @@ public class EventOutputsController : ControllerBase
         );
     }
 
-    [HttpGet("{outputId:guid}", Name = "GetEventOutput")]
+    // PUBLIC ENDPOINTS FOR RETRIEVING OUTPUT INFORMATION AND FILES
+    [HttpGet("/api/outputs/{outputId:guid}", Name = "GetEventOutput")]
     [AllowAnonymous]
     public async Task<ActionResult<EventOutputResponse>> GetOutput(
-        Guid eventId,
         Guid outputId,
         CancellationToken cancellationToken
     )
@@ -62,7 +60,7 @@ public class EventOutputsController : ControllerBase
             cancellationToken
         );
 
-        if (output is null || output.EventId != eventId)
+        if (output is null)
         {
             return NotFound();
         }
