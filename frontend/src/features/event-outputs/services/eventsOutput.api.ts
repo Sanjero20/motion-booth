@@ -3,7 +3,7 @@ import api from "@/lib/api/client";
 import type {
   EventOutput,
   CreateEventOutputRequest,
-} from "../types/eventOutput";
+} from "../../event-outputs/types/eventOutput";
 
 export const eventOutputsApi = {
   create: async (

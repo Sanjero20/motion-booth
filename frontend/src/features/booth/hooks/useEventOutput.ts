@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from "react";
 
-import { eventOutputsApi } from "@/features/events/services/eventsOutput.api";
 import { downloadBlob } from "../services/downloadBlob";
 
-import type { EventOutput } from "@/features/events/types/eventOutput";
+import type { EventOutput } from "@/features/event-outputs/types/eventOutput";
+import { eventOutputsApi } from "@/features/event-outputs/services/eventsOutput.api";
 
 export type EventOutputStatus =
   "idle" | "generating" | "uploading" | "saved" | "failed";
