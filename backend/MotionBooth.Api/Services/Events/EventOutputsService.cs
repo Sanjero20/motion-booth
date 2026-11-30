@@ -118,6 +118,18 @@ public class EventOutputsService : IEventOutputsService
         }
     }
 
+    public async Task<IEnumerable<EventOutput>> GetAllAsync(
+        Guid eventId,
+        CancellationToken cancellationToken = default
+    )
+    {
+        return await _dbContext
+            .EventOutputs.AsNoTracking()
+            .Where(o => o.EventId == eventId)
+            .OrderByDescending(o => o.CreatedAt)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<EventOutput?> GetAsync(
         Guid outputId,
         CancellationToken cancellationToken = default

@@ -11,6 +11,11 @@ public interface IEventOutputsService
         CancellationToken cancellationToken = default
     );
 
+    Task<IEnumerable<EventOutput>> GetAllAsync(
+        Guid eventId,
+        CancellationToken cancellationToken = default
+    );
+
     Task<EventOutput?> GetAsync(
         Guid outputId,
         CancellationToken cancellationToken = default
