@@ -3,7 +3,7 @@ import api from "@/lib/api/client";
 import type {
   EventOutput,
   CreateEventOutputRequest,
-} from "../types/eventOutput";
+} from "../../event-outputs/types/eventOutput";
 
 export const eventOutputsApi = {
   create: async (
@@ -20,6 +20,11 @@ export const eventOutputsApi = {
       formData,
     );
 
+    return data;
+  },
+
+  getById: async (outputId: string): Promise<EventOutput> => {
+    const { data } = await api.get<EventOutput>(`/outputs/${outputId}`);
     return data;
   },
 };

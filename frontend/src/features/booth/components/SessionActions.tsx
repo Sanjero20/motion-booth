@@ -8,14 +8,8 @@ import type { Photo } from "../types/photo";
 import useBoothExport from "../hooks/useBoothExport";
 import useEventOutput from "../hooks/useEventOutput";
 
-import {
-  Film,
-  Image,
-  Loader2,
-  RotateCcw,
-  CheckCircle2,
-  AlertCircle,
-} from "lucide-react";
+import { Film, Image, Loader2, RotateCcw, AlertCircle } from "lucide-react";
+import OutputQrCode from "@/features/event-outputs/components/OutputQrCode";
 
 interface Props {
   template: Template;
@@ -49,6 +43,7 @@ function SessionActions({
     downloadVideo,
     hasGeneratedFiles,
     status,
+    output,
     error,
   } = useEventOutput(eventId ?? "");
 
@@ -68,6 +63,10 @@ function SessionActions({
   const isExporting = exportStage !== "idle";
   const canStartNewSession = !eventId || status === "saved";
 
+  const outputUrl = output
+    ? `${window.location.origin}/outputs/${output.id}`
+    : "";
+
   return (
     <>
       {eventId ? (
@@ -86,12 +85,7 @@ function SessionActions({
             </div>
           )}
 
-          {status === "saved" && (
-            <div className="flex items-center gap-2 text-sm text-green-600">
-              <CheckCircle2 className="size-4" />
-              <span>Output saved successfully!</span>
-            </div>
-          )}
+          {status === "saved" && output && <OutputQrCode value={outputUrl} />}
 
           {status === "failed" && (
             <div className="flex flex-col gap-3">

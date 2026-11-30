@@ -27,6 +27,7 @@ import TemplateDetailsPage from "./pages/templates/[templateId]";
 import EditTemplatePage from "./pages/templates/[templateId]/edit";
 
 import NotFoundPage from "./pages/not-found";
+import OutputsPage from "./pages/outputs/[outputId]";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,9 @@ function App() {
         {/* Landing page */}
         <Route path="/" element={<HomePage />} />
         <Route path="/booth" element={<BoothPage />} />
+
+        {/* Guest can download their outputs here */}
+        <Route path="/outputs/:outputId" element={<OutputsPage />} />
 
         {/* Accessible to all */}
         <Route element={<PublicLayout />}>
