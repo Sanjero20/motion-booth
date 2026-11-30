@@ -28,6 +28,7 @@ import EditTemplatePage from "./pages/templates/[templateId]/edit";
 
 import NotFoundPage from "./pages/not-found";
 import OutputsPage from "./pages/outputs/[outputId]";
+import EventGalleryPage from "./pages/events/[eventId]/gallery";
 
 const queryClient = new QueryClient();
 
@@ -59,6 +60,10 @@ function App() {
           <Route path="/events/:eventId" element={<EventDetailsPage />} />
           <Route path="/events/:eventId/edit" element={<EditEventPage />} />
           <Route path="/events/:eventId/booth" element={<EventBoothPage />} />
+          <Route
+            path="/events/:eventId/gallery"
+            element={<EventGalleryPage />}
+          />
 
           <Route path="/templates" element={<TemplatesPage />} />
           <Route path="/templates/new" element={<CreateTemplatePage />} />
