@@ -63,12 +63,12 @@ public class EventOutputsController : ControllerBase
         {
             Id = output.Id,
             EventId = output.EventId,
-            ImageUrl = output.ImagePath,
-            VideoUrl = output.VideoPath,
+            ImageUrl = $"/outputs/{output.Id}/image",
+            VideoUrl = $"/outputs/{output.Id}/video",
             CreatedAt = output.CreatedAt,
         });
 
-        return Ok(outputs);
+        return Ok(response);
     }
 
     // PUBLIC ENDPOINTS FOR RETRIEVING OUTPUT INFORMATION AND FILES

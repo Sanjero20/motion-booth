@@ -23,6 +23,11 @@ export const eventOutputsApi = {
     return data;
   },
 
+  getAll: async (eventId: string): Promise<EventOutput[]> => {
+    const { data } = await api.get<EventOutput[]>(`events/${eventId}/outputs`);
+    return data;
+  },
+
   getById: async (outputId: string): Promise<EventOutput> => {
     const { data } = await api.get<EventOutput>(`/outputs/${outputId}`);
     return data;
