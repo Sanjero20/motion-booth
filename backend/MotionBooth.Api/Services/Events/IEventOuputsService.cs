@@ -30,4 +30,9 @@ public interface IEventOutputsService
         Guid outputId,
         CancellationToken cancellationToken = default
     );
+
+    Task<bool> DeleteAsync(
+        Guid outputId,
+        CancellationToken cancellationToken = default
+    );
 }

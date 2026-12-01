@@ -47,7 +47,7 @@ public class EventOutputsController : ControllerBase
         );
     }
 
-    // Get ALL event outputs
+    // Get all event outputs
     [HttpGet]
     public async Task<ActionResult<IEnumerable<EventOutputResponse>>> GetAll(
         Guid eventId,
@@ -69,6 +69,23 @@ public class EventOutputsController : ControllerBase
         });
 
         return Ok(response);
+    }
+
+    [HttpDelete("{outputId:guid}")]
+    public async Task<IActionResult> Delete(
+        Guid outputId,
+        CancellationToken cancellationToken
+    )
+    {
+        var deleted = await _eventOutputsService.DeleteAsync(
+            outputId,
+            cancellationToken
+        );
+
+        if (!deleted)
+            return NotFound();
+
+        return NoContent();
     }
 
     // PUBLIC ENDPOINTS FOR RETRIEVING OUTPUT INFORMATION AND FILES

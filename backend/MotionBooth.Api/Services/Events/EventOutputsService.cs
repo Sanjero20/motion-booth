@@ -166,4 +166,30 @@ public class EventOutputsService : IEventOutputsService
 
         return await _fileStorage.GetAsync(output.VideoPath, cancellationToken);
     }
+
+    public async Task<bool> DeleteAsync(
+        Guid outputId,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var output = await GetAsync(outputId, cancellationToken);
+
+        if (output is null)
+        {
+            return false;
+        }
+
+        // Delete image from storage
+        await _fileStorage.DeleteAsync(output.ImagePath, cancellationToken);
+
+        // Delete video from storage
+        await _fileStorage.DeleteAsync(output.VideoPath, cancellationToken);
+
+        // Delete database record
+        _dbContext.EventOutputs.Remove(output);
+
+        await _dbContext.SaveChangesAsync(cancellationToken);
+
+        return true;
+    }
 }
