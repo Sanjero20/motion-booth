@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { resolveMediaUrl } from "@/lib/api/resolveMediaUrl";
 import { downloadBlob } from "@/features/booth/services/downloadBlob";
 
-import { Image, Video, Loader2, MoreHorizontal } from "lucide-react";
+import { Image, Video, Loader2, MoreHorizontal, Trash2 } from "lucide-react";
 
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ interface Props {
   isHovered: boolean;
   onHover: () => void;
   onLeave: () => void;
+  onDelete: () => void;
 }
 
 function OutputPreview({
@@ -34,6 +35,7 @@ function OutputPreview({
   isHovered,
   onHover,
   onLeave,
+  onDelete,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -163,6 +165,11 @@ function OutputPreview({
               >
                 <Video />
                 Download Video
+              </DropdownMenuItem>
+
+              <DropdownMenuItem variant="destructive" onClick={onDelete}>
+                <Trash2 />
+                Delete
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

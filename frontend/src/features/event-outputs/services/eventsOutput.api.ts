@@ -32,4 +32,8 @@ export const eventOutputsApi = {
     const { data } = await api.get<EventOutput>(`/outputs/${outputId}`);
     return data;
   },
+
+  delete: async (eventId: string, outputId: string): Promise<void> => {
+    await api.delete(`/events/${eventId}/outputs/${outputId}`);
+  },
 };
