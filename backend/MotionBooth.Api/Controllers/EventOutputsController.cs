@@ -47,6 +47,47 @@ public class EventOutputsController : ControllerBase
         );
     }
 
+    // Get all event outputs
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<EventOutputResponse>>> GetAll(
+        Guid eventId,
+        CancellationToken cancellationToken = default
+    )
+    {
+        var outputs = await _eventOutputsService.GetAllAsync(
+            eventId,
+            cancellationToken
+        );
+
+        var response = outputs.Select(output => new EventOutputResponse
+        {
+            Id = output.Id,
+            EventId = output.EventId,
+            ImageUrl = $"/outputs/{output.Id}/image",
+            VideoUrl = $"/outputs/{output.Id}/video",
+            CreatedAt = output.CreatedAt,
+        });
+
+        return Ok(response);
+    }
+
+    [HttpDelete("{outputId:guid}")]
+    public async Task<IActionResult> Delete(
+        Guid outputId,
+        CancellationToken cancellationToken
+    )
+    {
+        var deleted = await _eventOutputsService.DeleteAsync(
+            outputId,
+            cancellationToken
+        );
+
+        if (!deleted)
+            return NotFound();
+
+        return NoContent();
+    }
+
     // PUBLIC ENDPOINTS FOR RETRIEVING OUTPUT INFORMATION AND FILES
     [HttpGet("/api/outputs/{outputId:guid}", Name = "GetEventOutput")]
     [AllowAnonymous]

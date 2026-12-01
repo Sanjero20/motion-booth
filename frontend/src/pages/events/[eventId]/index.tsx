@@ -179,7 +179,11 @@ function EventDetailsPage() {
             </p>
           </div>
 
-          <Button variant="outline" size="sm">
+          <Button
+            variant="outline"
+            size="sm"
+            render={<Link to={`/events/${event.id}/gallery`} />}
+          >
             View Gallery
           </Button>
         </div>
