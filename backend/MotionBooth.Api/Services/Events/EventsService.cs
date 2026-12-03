@@ -307,27 +307,48 @@ public class EventsService : IEventsService
         CancellationToken cancellationToken = default
     )
     {
-        var eventItem = await _dbContext.Events.FirstOrDefaultAsync(
-            e => e.Id == id && e.UserId == userId,
-            cancellationToken
-        );
+        var eventItem = await _dbContext
+            .Events.Include(e => e.Outputs)
+            .FirstOrDefaultAsync(
+                e => e.Id == id && e.UserId == userId,
+                cancellationToken
+            );
 
         if (eventItem is null)
             return false;
 
-        var backgroundImage = eventItem.Template.BackgroundImage;
+        var blobNames = new List<string>();
 
+        // Event background image
+        if (!string.IsNullOrWhiteSpace(eventItem.Template.BackgroundImage))
+        {
+            blobNames.Add(eventItem.Template.BackgroundImage);
+        }
+
+        // Event output images and videos
+        foreach (var output in eventItem.Outputs)
+        {
+            if (!string.IsNullOrWhiteSpace(output.ImagePath))
+            {
+                blobNames.Add(output.ImagePath);
+            }
+
+            if (!string.IsNullOrWhiteSpace(output.ImagePath))
+            {
+                blobNames.Add(output.VideoPath);
+            }
+        }
+
+        // Delete associated blobs first.
+        foreach (var blobName in blobNames)
+        {
+            await _fileStorageService.DeleteAsync(blobName, cancellationToken);
+        }
+
+        // Delete event and its associated database records.
         _dbContext.Events.Remove(eventItem);
 
         await _dbContext.SaveChangesAsync(cancellationToken);
-
-        if (!string.IsNullOrWhiteSpace(backgroundImage))
-        {
-            await _fileStorageService.DeleteAsync(
-                backgroundImage,
-                cancellationToken
-            );
-        }
 
         return true;
     }
