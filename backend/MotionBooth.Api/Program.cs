@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using MotionBooth.Api.Configuration;
 using MotionBooth.Api.Data;
 using MotionBooth.Api.Models;
+using MotionBooth.Api.Services.Dashboard;
 using MotionBooth.Api.Services.Events;
 using MotionBooth.Api.Services.Storage;
 using MotionBooth.Api.Services.Templates;
@@ -104,9 +105,11 @@ builder.Services.AddSingleton(sp =>
 });
 
 builder.Services.AddScoped<IFileStorageService, BlobStorageService>();
+
 builder.Services.AddScoped<IEventsService, EventsService>();
 builder.Services.AddScoped<IEventOutputsService, EventOutputsService>();
 builder.Services.AddScoped<ITemplatesService, TemplatesService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
 
 var app = builder.Build();
 
