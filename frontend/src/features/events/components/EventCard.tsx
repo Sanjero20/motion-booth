@@ -32,7 +32,11 @@ function EventCard({ event }: Props) {
         {/* Details */}
         <div className="min-w-0">
           <p className="truncate text-lg font-semibold">{event.name}</p>
-          <p className="text-muted-foreground text-sm">Classic Film Template</p>
+          <p className="text-muted-foreground text-sm">
+            {date.toDateString() === new Date().toDateString()
+              ? "Ongoing"
+              : "Upcoming"}
+          </p>
         </div>
       </div>
 
