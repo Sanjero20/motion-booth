@@ -9,4 +9,9 @@ public interface IDashboardService
         string userId,
         int limit = 5
     );
+
+    Task<IEnumerable<EventOutputResponse>> GetRecentSessionsAsync(
+        string userId,
+        int limit = 5
+    );
 }

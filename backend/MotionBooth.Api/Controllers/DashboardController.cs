@@ -40,10 +40,25 @@ public class DashboardController : ControllerBase
         [FromQuery] int limit = 5
     )
     {
-        var events = await _dashboardService.GetEventsAsync(GetUserId(), limit);
+        var events = await _dashboardService.GetEventsAsync(
+            userId: GetUserId(),
+            limit
+        );
 
         return Ok(events);
     }
 
     // GET Recent sessions
+    [HttpGet("recent-sessions")]
+    public async Task<
+        ActionResult<IEnumerable<EventOutputResponse>>
+    > GetRecentSessions([FromQuery] int limit = 5)
+    {
+        var sessions = await _dashboardService.GetRecentSessionsAsync(
+            userId: GetUserId(),
+            limit
+        );
+
+        return Ok(sessions);
+    }
 }

@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using MotionBooth.Api.Data;
 using MotionBooth.Api.DTOs.Dashboard;
 using MotionBooth.Api.DTOs.Events;
+using MotionBooth.Api.Models;
 using MotionBooth.Api.Services.Storage;
 
 namespace MotionBooth.Api.Services.Dashboard;
@@ -41,7 +43,7 @@ public class DashboardService : IDashboardService
 
     public async Task<IEnumerable<EventListResponse>> GetEventsAsync(
         string userId,
-        int limit
+        int limit = 5
     )
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
@@ -61,5 +63,26 @@ public class DashboardService : IDashboardService
             .ToListAsync();
 
         return events;
+    }
+
+    public async Task<IEnumerable<EventOutputResponse>> GetRecentSessionsAsync(
+        string userId,
+        int limit = 5
+    )
+    {
+        return await _dbContext
+            .EventOutputs.AsNoTracking()
+            .Where(o => o.Event.UserId == userId)
+            .OrderByDescending(o => o.CreatedAt)
+            .Take(Math.Clamp(limit, 1, 5))
+            .Select(o => new EventOutputResponse
+            {
+                Id = o.Id,
+                EventId = o.EventId,
+                ImageUrl = $"/outputs/{o.Id}/image",
+                VideoUrl = $"/outputs/{o.Id}/video",
+                CreatedAt = o.CreatedAt,
+            })
+            .ToListAsync();
     }
 }
