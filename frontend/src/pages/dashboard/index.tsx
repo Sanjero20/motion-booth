@@ -1,27 +1,30 @@
 import {
   ArrowRight,
   Calendar,
+  CalendarCheck,
   Camera,
-  Images,
-  LayoutTemplate,
+  Radio,
 } from "lucide-react";
 import { Link } from "react-router";
 import { Card, CardContent } from "@/components/ui/card";
-import { templates } from "@/data/templates";
+
 import MetricCard from "@/components/shared/MetricCard";
 import PageHeading from "@/components/shared/PageHeading";
-import TemplateCanvas from "@/components/shared/TemplateCanvas";
+
+import useDashboardStats from "@/features/dashboard/hooks/useDashboardStats";
+import useDashboardEvents from "@/features/dashboard/hooks/useDashboardEvents";
+import useRecentSessions from "@/features/dashboard/hooks/useRecentSessions";
+
 import EventCard from "@/features/events/components/EventCard";
-import { useEvents } from "@/features/events/hooks/useEvents";
+import { useState } from "react";
+import OutputPreview from "@/features/event-outputs/components/OutputPreview";
 
 function DashboardPage() {
-  const { data: events } = useEvents();
+  const [hoveredOutputId, setHoveredOutputId] = useState<string | null>(null);
 
-  // Get the 3 upcoming events
-  const upcomingEvents =
-    events
-      ?.filter((e) => e.eventDate > new Date().toISOString().split("T")[0])
-      .slice(0, 3) ?? [];
+  const { data: stats } = useDashboardStats();
+  const { data: events } = useDashboardEvents();
+  const { data: recentSessions } = useRecentSessions();
 
   return (
     <div className="space-y-4">
@@ -34,35 +37,35 @@ function DashboardPage() {
       {/* Stats */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard
-          title="Upcoming events"
+          title="Total Events"
           icon={Calendar}
-          value={0}
-          description="Next event in 0 days"
+          value={stats?.totalEvents ?? 0}
+          description="All created events"
         />
         <MetricCard
-          title="Sessions"
+          title="Active Events"
+          icon={Radio}
+          value={stats?.activeEvents ?? 0}
+          description="Currently ongoing"
+        />
+        <MetricCard
+          title="Completed Events"
+          icon={CalendarCheck}
+          value={stats?.completedEvents ?? 0}
+          description="Past events"
+        />
+        <MetricCard
+          title="Total Sessions"
           icon={Camera}
-          value={0}
-          description="Across all events"
-        />
-        <MetricCard
-          title="Templates"
-          icon={LayoutTemplate}
-          value={0}
-          description="Your saved designs"
-        />
-        <MetricCard
-          title="Exports"
-          icon={Images}
-          value={0}
-          description="Photos and videos saved"
+          value={stats?.totalSessions ?? 0}
+          description="Total booth sessions"
         />
       </section>
 
-      {/* Upcoming Events */}
+      {/* Actice Events */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold">Upcoming events</h3>
+          <h3 className="text-base font-semibold">Actice events</h3>
 
           <Link
             to="/events"
@@ -75,9 +78,8 @@ function DashboardPage() {
 
         <Card>
           <CardContent className="space-y-4">
-            {upcomingEvents?.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
+            {events &&
+              events.map((event) => <EventCard key={event.id} event={event} />)}
           </CardContent>
         </Card>
       </section>
@@ -96,29 +98,16 @@ function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-4 gap-4">
-          <Card className="aspect-4/3 w-full">
-            <div className="flex h-full w-full justify-center">
-              <TemplateCanvas template={templates[0]} className="border" />
-            </div>
-          </Card>
-
-          <Card className="aspect-4/3 w-full">
-            <div className="flex h-full w-full justify-center">
-              <TemplateCanvas template={templates[1]} className="border" />
-            </div>
-          </Card>
-
-          <Card className="aspect-4/3 w-full">
-            <div className="flex h-full w-full justify-center">
-              <TemplateCanvas template={templates[2]} className="border" />
-            </div>
-          </Card>
-
-          <Card className="aspect-4/3 w-full">
-            <div className="flex h-full w-full justify-center">
-              <TemplateCanvas template={templates[1]} className="border" />
-            </div>
-          </Card>
+          {recentSessions &&
+            recentSessions.map((session) => (
+              <OutputPreview
+                output={session}
+                aspectRatio={6 / 4}
+                isHovered={hoveredOutputId === session.id}
+                onHover={() => setHoveredOutputId(session.id)}
+                onLeave={() => setHoveredOutputId(null)}
+              />
+            ))}
         </div>
       </section>
     </div>

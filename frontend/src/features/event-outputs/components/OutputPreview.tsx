@@ -14,19 +14,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import type { EventOutput } from "../types/eventOutput";
 
 interface Props {
-  output: {
-    id: string;
-    imageUrl: string;
-    videoUrl: string;
-    createdAt: string;
-  };
+  output: EventOutput;
   aspectRatio: number;
   isHovered: boolean;
   onHover: () => void;
   onLeave: () => void;
-  onDelete: () => void;
+  onDelete?: () => void;
 }
 
 function OutputPreview({
@@ -167,10 +163,12 @@ function OutputPreview({
                 Download Video
               </DropdownMenuItem>
 
-              <DropdownMenuItem variant="destructive" onClick={onDelete}>
-                <Trash2 />
-                Delete
-              </DropdownMenuItem>
+              {onDelete && (
+                <DropdownMenuItem variant="destructive" onClick={onDelete}>
+                  <Trash2 />
+                  Delete
+                </DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </CardFooter>
