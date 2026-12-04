@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MotionBooth.Api.Data;
+using MotionBooth.Api.DTOs.Dashboard;
 using MotionBooth.Api.DTOs.Events;
 using MotionBooth.Api.Services.Storage;
 
@@ -25,6 +26,13 @@ public class DashboardController : ControllerBase
     }
 
     // GET /stats
+    [HttpGet("stats")]
+    public async Task<ActionResult<DashboardStatsResponse>> GetStats()
+    {
+        var stats = await _dashboardService.GetStatsAsync(userId: GetUserId());
+
+        return Ok(stats);
+    }
 
     // GET Ongoing and Upcoming events
     [HttpGet("events")]
