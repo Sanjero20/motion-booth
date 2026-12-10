@@ -75,8 +75,8 @@ function TemplateEditor({
               scale={scale}
               position={{ x: slot.x, y: slot.y }}
               size={{ width: slot.w, height: slot.h }}
-              dragGrid={[5, 5]}
-              resizeGrid={[5, 5]}
+              dragGrid={[1, 1]}
+              resizeGrid={[1, 1]}
               onDragStart={() => onSelectSlot(index)}
               onResizeStart={() => onSelectSlot(index)}
               onDrag={(_, d) =>
