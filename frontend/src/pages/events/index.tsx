@@ -1,14 +1,14 @@
 import { Link } from "react-router";
 import { CalendarPlus, Plus } from "lucide-react";
-
-import MetricCard from "@/components/shared/MetricCard";
-import PageHeading from "@/components/shared/PageHeading";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useEvents } from "@/features/events/hooks/useEvents";
 import { Button } from "@/components/ui/button";
+
+import PageHeading from "@/components/shared/PageHeading";
 import EventCard from "@/features/events/components/EventCard";
+import { Separator } from "@/components/ui/separator";
 
 function EventsPage() {
   const { data: events = [], isLoading } = useEvents();
@@ -20,8 +20,8 @@ function EventsPage() {
   const hasEvents = events.length > 0;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-6">
-      <div className="flex items-end justify-between">
+    <div className="space-y-4">
+      <section className="flex items-end justify-between">
         <PageHeading
           eyebrow="Your Workspace"
           title="Your Events"
@@ -31,14 +31,9 @@ function EventsPage() {
         <Button nativeButton={false} render={<Link to="/events/new" />}>
           Create event
         </Button>
-      </div>
-
-      <section className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
-        <MetricCard title="Events" value={events.length} />
-        <MetricCard title="Upcoming" value={0} />
-        <MetricCard title="Photos Taken" value={0} />
-        <MetricCard title="Avg. Photos per Event" value={0} />
       </section>
+
+      <Separator />
 
       {hasEvents ? (
         <section className="flex min-h-0 flex-1 flex-col">
