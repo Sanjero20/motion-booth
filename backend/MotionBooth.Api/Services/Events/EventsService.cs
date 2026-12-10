@@ -50,12 +50,36 @@ public class EventsService : IEventsService
 
     public async Task<IEnumerable<EventListResponse>> GetAllAsync(
         string userId,
+        string? status,
+        string? search,
         CancellationToken cancellationToken = default
     )
     {
-        return await _dbContext
+        var today = DateOnly.FromDateTime(DateTime.Now);
+
+        var query = _dbContext
             .Events.AsNoTracking()
-            .Where(e => e.UserId == userId)
+            .Where(e => e.UserId == userId);
+
+        query = status?.ToLowerInvariant() switch
+        {
+            "upcoming" => query.Where(e => e.EventDate > today),
+            "ongoing" => query.Where(e => e.EventDate == today),
+            "completed" => query.Where(e => e.EventDate < today),
+            null or "" => query,
+            _ => throw new ArgumentException(
+                "Invalid event status.",
+                nameof(status)
+            ),
+        };
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var searchTerm = $"%{search.Trim()}%";
+            query = query.Where(e => EF.Functions.ILike(e.Name, searchTerm));
+        }
+
+        return await query
             .OrderByDescending(e => e.CreatedAt)
             .Select(e => new EventListResponse
             {

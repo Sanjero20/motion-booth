@@ -26,11 +26,15 @@ public class EventsController : ControllerBase
     // GET: api/events
     [HttpGet]
     public async Task<ActionResult<IEnumerable<EventListResponse>>> GetEvents(
+        [FromQuery] string? status,
+        [FromQuery] string? search,
         CancellationToken cancellationToken
     )
     {
         var events = await _eventsService.GetAllAsync(
             GetUserId(),
+            status,
+            search,
             cancellationToken
         );
 

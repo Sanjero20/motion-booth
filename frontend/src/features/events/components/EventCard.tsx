@@ -17,6 +17,19 @@ function EventCard({ event }: Props) {
 
   const day = date.getDate();
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const eventDay = new Date(event.eventDate);
+  eventDay.setHours(0, 0, 0, 0);
+
+  const status =
+    eventDay.getTime() === today.getTime()
+      ? "Ongoing"
+      : eventDay.getTime() > today.getTime()
+        ? "Upcoming"
+        : "Completed";
+
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       {/* Event information */}
@@ -32,11 +45,7 @@ function EventCard({ event }: Props) {
         {/* Details */}
         <div className="min-w-0">
           <p className="truncate text-lg font-semibold">{event.name}</p>
-          <p className="text-muted-foreground text-sm">
-            {date.toDateString() === new Date().toDateString()
-              ? "Ongoing"
-              : "Upcoming"}
-          </p>
+          <p className="text-muted-foreground text-sm">{status}</p>
         </div>
       </div>
 
