@@ -51,6 +51,7 @@ public class EventsService : IEventsService
     public async Task<IEnumerable<EventListResponse>> GetAllAsync(
         string userId,
         string? status,
+        string? search,
         CancellationToken cancellationToken = default
     )
     {
@@ -72,6 +73,12 @@ public class EventsService : IEventsService
             ),
         };
 
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var searchTerm = $"%{search.Trim()}%";
+            query = query.Where(e => EF.Functions.ILike(e.Name, searchTerm));
+        }
+
         return await query
             .OrderByDescending(e => e.CreatedAt)
             .Select(e => new EventListResponse
@@ -81,7 +88,7 @@ public class EventsService : IEventsService
                 EventDate = e.EventDate,
                 CreatedAt = e.CreatedAt,
             })
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
     }
 
     public async Task<EventResponse?> GetByIdAsync(
