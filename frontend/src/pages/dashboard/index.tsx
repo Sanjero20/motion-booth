@@ -85,21 +85,21 @@ function DashboardPage() {
       </section>
 
       {/* Recent Sessions */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between">
-          <h3 className="text-base font-semibold">Recent sessions</h3>
-          <Link
-            to="/events"
-            className="text-muted-foreground hover:text-primary flex items-center gap-1 text-sm transition-colors"
-          >
-            View all
-            <ArrowRight size={16} />
-          </Link>
-        </div>
+      {recentSessions && recentSessions?.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-end justify-between">
+            <h3 className="text-base font-semibold">Recent sessions</h3>
+            <Link
+              to="/events"
+              className="text-muted-foreground hover:text-primary flex items-center gap-1 text-sm transition-colors"
+            >
+              View all
+              <ArrowRight size={16} />
+            </Link>
+          </div>
 
-        <div className="grid grid-cols-4 gap-4">
-          {recentSessions &&
-            recentSessions.map((session) => (
+          <div className="grid grid-cols-4 gap-4">
+            {recentSessions.map((session) => (
               <OutputPreview
                 output={session}
                 aspectRatio={6 / 4}
@@ -108,8 +108,9 @@ function DashboardPage() {
                 onLeave={() => setHoveredOutputId(null)}
               />
             ))}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

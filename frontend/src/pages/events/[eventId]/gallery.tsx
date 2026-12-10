@@ -50,7 +50,7 @@ function EventGalleryPage() {
       : 3 / 2;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <PageHeading
         eyebrow="Event Gallery"
         title={event?.name ?? ""}
