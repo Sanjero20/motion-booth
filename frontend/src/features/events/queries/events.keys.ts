@@ -1,9 +1,8 @@
 export const eventKeys = {
   all: ["events"] as const,
 
-  lists: () => [...eventKeys.all, "list"] as const,
-
-  list: (status?: string) => [...eventKeys.lists(), status ?? "all"] as const,
+  list: (status?: string, search?: string) =>
+    [...eventKeys.all, { status, search }] as const,
 
   details: () => [...eventKeys.all, "detail"] as const,
 

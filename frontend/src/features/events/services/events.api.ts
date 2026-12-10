@@ -22,9 +22,12 @@ function toFormData(request: EventRequest) {
 }
 
 export const eventsApi = {
-  getAll: async (status?: string): Promise<EventListItem[]> => {
+  getAll: async (
+    status?: string,
+    search?: string,
+  ): Promise<EventListItem[]> => {
     const { data } = await api.get<EventListItem[]>("/events", {
-      params: { status },
+      params: { status, search },
     });
 
     return data;
