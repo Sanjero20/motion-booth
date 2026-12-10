@@ -1,21 +1,21 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import { CalendarPlus, Plus } from "lucide-react";
+
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useEvents } from "@/features/events/hooks/useEvents";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 import PageHeading from "@/components/shared/PageHeading";
 import EventCard from "@/features/events/components/EventCard";
-import { Separator } from "@/components/ui/separator";
+import { useEvents, type EventStatus } from "@/features/events/hooks/useEvents";
 
 function EventsPage() {
-  const { data: events = [], isLoading } = useEvents();
+  const [activeTab, setActiveTab] = useState("all");
 
-  if (isLoading) {
-    return <div>Loading events...</div>;
-  }
+  const status = activeTab === "all" ? undefined : (activeTab as EventStatus);
+
+  const { data: events = [], isLoading, isFetching } = useEvents(status);
 
   const hasEvents = events.length > 0;
 
@@ -35,71 +35,50 @@ function EventsPage() {
 
       <Separator />
 
-      {hasEvents ? (
-        <section className="flex min-h-0 flex-1 flex-col">
-          <Tabs defaultValue="all" className="flex min-h-0 flex-1 flex-col">
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <TabsList>
-                <TabsTrigger value="all">All Events</TabsTrigger>
-                <TabsTrigger value="ongoing">Ongoing</TabsTrigger>
-                <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
-                <TabsTrigger value="ended">Completed</TabsTrigger>
-              </TabsList>
+      <section className="flex min-h-0 flex-1 flex-col">
+        <Tabs
+          value={activeTab}
+          onValueChange={setActiveTab}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <TabsList>
+            <TabsTrigger value="all">All Events</TabsTrigger>
+            <TabsTrigger value="ongoing">Ongoing</TabsTrigger>
+            <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+            <TabsTrigger value="completed">Completed</TabsTrigger>
+          </TabsList>
 
-              <Input placeholder="Search events..." className="sm:max-w-xs" />
-            </div>
+          <Card className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden">
+            <CardContent className="min-h-0 flex-1 overflow-y-auto">
+              {isLoading ? (
+                <div className="text-muted-foreground py-8 text-center">
+                  Loading events...
+                </div>
+              ) : hasEvents ? (
+                <div className="space-y-4">
+                  {events.map((event) => (
+                    <EventCard key={event.id} event={event} />
+                  ))}
+                </div>
+              ) : (
+                <div className="flex min-h-48 flex-col items-center justify-center text-center">
+                  <p className="font-medium">No events found</p>
+                  <p className="text-muted-foreground mt-1 text-sm">
+                    There are no {activeTab === "all" ? "" : `${activeTab} `}
+                    events to display.
+                  </p>
+                </div>
+              )}
 
-            <Card className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden">
-              <CardContent className="min-h-0 flex-1 overflow-y-auto">
-                <TabsContent value="all" className="mt-0">
-                  <div className="space-y-4">
-                    {events.map((event) => (
-                      <EventCard key={event.id} event={event} />
-                    ))}
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="ongoing" className="mt-0">
-                  Ongoing Events
-                </TabsContent>
-
-                <TabsContent value="upcoming" className="mt-0">
-                  Upcoming Events
-                </TabsContent>
-
-                <TabsContent value="ended" className="mt-0">
-                  Completed Events
-                </TabsContent>
-              </CardContent>
-            </Card>
-          </Tabs>
-        </section>
-      ) : (
-        <Card className="flex min-h-64 flex-1 items-center justify-center border-dashed">
-          <CardContent className="flex flex-col items-center justify-center px-6 py-12 text-center">
-            <div className="bg-primary/10 mb-5 flex size-16 items-center justify-center rounded-2xl">
-              <CalendarPlus className="text-primary size-8" />
-            </div>
-
-            <h3 className="text-xl font-semibold">
-              Your first event starts here
-            </h3>
-
-            <p className="text-muted-foreground mt-2 max-w-sm text-sm">
-              Create an event for your next celebration, customize its booth
-              experience, and start capturing memories.
-            </p>
-
-            <Link
-              to="/events/new"
-              className="bg-primary text-primary-foreground hover:bg-primary/90 mt-6 inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"
-            >
-              <Plus className="size-4" />
-              Create your first event
-            </Link>
-          </CardContent>
-        </Card>
-      )}
+              {isFetching && !isLoading && (
+                <p className="text-muted-foreground py-2 text-center text-xs">
+                  Updating events...
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </Tabs>
+      </section>
     </div>
   );
 }
