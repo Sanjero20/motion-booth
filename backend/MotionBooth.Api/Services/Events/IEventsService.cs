@@ -7,6 +7,7 @@ public interface IEventsService
 {
     Task<IEnumerable<EventListResponse>> GetAllAsync(
         string userId,
+        string? status,
         CancellationToken cancellationToken = default
     );
 
