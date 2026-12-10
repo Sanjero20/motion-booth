@@ -84,12 +84,14 @@ function CreateEventPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <EventFormHeader
         isEditing={false}
         isSubmitting={isSubmitting}
         onCancel={() => navigate("/events")}
       />
+
+      <Separator />
 
       {/* Event Details */}
       <EventForm
@@ -99,8 +101,6 @@ function CreateEventPage() {
         onEventDateChange={setEventDate}
         onSubmit={handleSubmit}
       />
-
-      <Separator />
 
       <TemplateSourcePicker value={source} onChange={handleSourceChange} />
 

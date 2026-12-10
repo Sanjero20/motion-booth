@@ -23,7 +23,7 @@ function EventDetailsPage() {
   if (!event) return <div>Event not found.</div>;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Heading */}
       <section className="flex items-end justify-between">
         <PageHeading
